@@ -1,0 +1,5 @@
+.env
+.env.*
+*.secret
+private/
+교안_텍스트백업*.json

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>행복천 교안 서재</title>
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div id="toast" role="status" aria-live="polite"></div>
+<section id="auth" class="auth-screen">
+  <div class="auth-visual"><div class="brandmark">H<span>✦</span></div><p class="kicker">행복천 강의 연구실</p><h1>쌓아온 지식,<br>한 곳에 모아<br>다시 가르치다.</h1><p>수업의 준비부터 진행까지.<br>나만의 교안 서재에서 바로 시작하세요.</p><div class="auth-note">개인 교안 · 코드 · 문서 · 영상</div></div>
+  <div class="auth-panel"><div class="auth-card"><div class="small-mark">H✦</div><h2>교안 서재에 오신 것을 환영합니다</h2><p class="muted">내 교안은 나만 볼 수 있습니다.</p>
+    <div id="auth-config" class="notice" hidden></div>
+    <form id="login-form"><label>이메일<input type="email" id="email" placeholder="name@example.com" required autocomplete="username"></label><label>비밀번호<input type="password" id="password" required minlength="6" autocomplete="current-password" placeholder="비밀번호"></label><button id="login-btn" class="primary wide" type="submit">로그인</button><div class="auth-actions"><button type="button" class="link" id="signup">회원가입</button><button type="button" class="link" id="reset">비밀번호 재설정</button></div></form>
+    <form id="password-form" hidden><label>새 비밀번호<input id="new-password" type="password" minlength="8" required></label><button class="primary wide">비밀번호 변경</button></form>
+    <button id="demo" class="secondary wide" type="button">설정 전 체험하기</button><p class="small muted">체험 모드는 이 브라우저에만 저장됩니다. 실제 로그인 및 공유 저장은 Supabase 연결 후 사용 가능합니다.</p>
+  </div></div>
+</section>
+<div id="app" class="shell" hidden>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="small-mark">H✦</div><div><strong>교안 서재</strong><span>행복천 강의 연구실</span></div></div>
+    <button class="primary new" id="new-lesson"><span>＋</span> 새 교안 등록</button>
+    <div class="nav-label">나의 서재</div>
+    <nav id="main-nav"><button data-view="all" class="nav-item active">▦ <span>전체 교안</span><b id="total-count">0</b></button><button data-view="favorite" class="nav-item">☆ <span>즐겨찾기</span></button><button data-view="recent" class="nav-item">◷ <span>최근 열어본 교안</span></button></nav>
+    <div class="nav-label between">분류 <button class="iconbtn small" id="new-subject" title="과목 추가">＋</button></div>
+    <nav id="categories"></nav>
+    <div class="nav-label">과목</div><nav id="subjects"></nav>
+    <div class="side-bottom"><button class="nav-item" id="import-btn">⇧ <span>교안 가져오기</span></button><button class="nav-item" id="export-btn">⇩ <span>텍스트 백업</span></button><button class="nav-item" id="settings-btn">⚙ <span>설정 및 안내</span></button></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><button id="mobile-menu" class="iconbtn" title="메뉴">☰</button><div class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="제목, 과목, 교안 본문 검색..." autocomplete="off"><kbd>Ctrl K</kbd></div><div class="top-actions"><span id="mode-badge" class="pill"></span><button id="logout" class="secondary">로그아웃</button></div></header>
+    <main id="main" tabindex="-1">
+      <section id="library-view"><div class="page-head"><div><div class="eyebrow">나의 강의 자료</div><h1 id="view-title">전체 교안</h1><p id="view-desc" class="muted">수업에 필요한 자료를 찾아 바로 시작하세요.</p></div><button id="add-main" class="primary">＋ 교안 등록</button></div>
+      <div class="stats"><div><span>전체 교안</span><strong id="stat-lessons">0</strong></div><div><span>등록 과목</span><strong id="stat-subjects">0</strong></div><div><span>즐겨찾기</span><strong id="stat-favs">0</strong></div><div><span>첨부파일</span><strong id="stat-files">0</strong></div></div>
+      <div class="listbar"><strong id="list-count">교안 0개</strong><div class="filters"><select id="category-filter" aria-label="분류 필터"></select><select id="sort" aria-label="정렬"><option value="updated">최근 수정순</option><option value="created">최근 등록순</option><option value="title">제목 가나다순</option><option value="number">차시순</option></select><button id="layout-toggle" class="secondary" title="목록 형태 변경">목록형</button></div></div><div id="lesson-list"></div></section>
+      <section id="reader-view" hidden><div class="reader-top"><button id="back" class="secondary">← 서재</button><div class="reader-actions"><button id="favorite" class="secondary">☆ 즐겨찾기</button><button id="edit" class="secondary">수정</button><button id="print" class="secondary">인쇄</button><button id="present" class="primary">수업 모드</button><button id="delete" class="danger ghost">삭제</button></div></div>
+        <div class="reader-grid"><article class="paper"><div id="reader-meta" class="eyebrow"></div><h1 id="reader-title"></h1><div class="reading-tools"><button id="font-minus" class="secondary">A−</button><button id="font-plus" class="secondary">A＋</button><span id="font-label">100%</span><input id="in-search" type="search" placeholder="이 교안에서 찾기"><button id="find-prev" class="iconbtn" title="이전 결과">↑</button><button id="find-next" class="iconbtn" title="다음 결과">↓</button><span id="find-count"></span></div><div id="reader-body" class="lesson-content"></div><section id="attachments-section"><h2>첨부파일</h2><div id="attachments"></div></section><div class="lesson-pager"><button id="prev-lesson" class="secondary">← 이전 교안</button><button id="next-lesson" class="secondary">다음 교안 →</button></div></article><aside class="toc"><h3>교안 목차</h3><nav id="toc"></nav><button id="top" class="secondary wide">↑ 맨 위로</button></aside></div></section>
+    </main>
+  </div>
+</div>
+<dialog id="editor"><form id="editor-form"><div class="dialog-head"><div><p class="eyebrow" id="editor-step-label">1 / 2</p><h2 id="editor-title">분류와 과목 선택</h2></div><button type="button" class="iconbtn close" data-close="editor">×</button></div>
+<div id="step1"><label>분류 <select id="subject-category" required></select></label><label>기존 과목 선택<select id="subject-choice"><option value="">새 과목 직접 입력</option></select></label><label>과목명<input id="subject-name" maxlength="120" placeholder="예: Spring Data JPA"></label><div class="dialog-foot"><button type="button" class="secondary" data-close="editor">취소</button><button type="button" id="step-next" class="primary">다음: 교안 작성 →</button></div></div>
+<div id="step2" hidden><div id="chosen-subject" class="notice"></div><div class="editor-fields"><label>교안 제목<input id="lesson-title" maxlength="200" placeholder="예: 3일차 — 테이블 연관관계" required></label><label>차시 (선택)<input id="lesson-number" type="number" min="1" max="9999" placeholder="3"></label></div><label>태그 (쉼표로 구분)<input id="lesson-tags" placeholder="JPA, Query Method, JOIN"></label>
+<div class="between"><label for="lesson-body">교안 본문</label><button type="button" class="link" id="preview-toggle">미리보기</button></div><textarea id="lesson-body" placeholder="ChatGPT에서 작성한 교안을 그대로 복사하여 이곳에 붙여넣으세요. Markdown과 일반 텍스트 모두 지원합니다." rows="14"></textarea><div id="editor-preview" class="lesson-content preview" hidden></div><p class="small muted"># 제목, ## 소제목, 코드 블록, 표, 일반 텍스트를 지원합니다.</p><label class="dropzone" id="dropzone"><span>＋ 파일 추가 또는 여기에 끌어놓기</span><span class="small muted">문서 · 이미지 · 영상 · ZIP (파일당 최대 50MB, 프로젝트 한도 적용)</span><input id="files" type="file" multiple></label><div id="pending-files"></div><div id="existing-files"></div><div class="dialog-foot"><button type="button" id="step-back" class="secondary">← 과목 선택</button><div><span id="save-status" class="small muted"></span> <button id="save" type="submit" class="primary">교안 저장</button></div></div></div></form></dialog>
+<dialog id="settings"><div class="dialog-head"><h2>설정 및 안내</h2><button class="iconbtn" data-close="settings">×</button></div><div id="settings-content"><p>교안 서재는 분류와 과목별로 교안을 관리합니다. 계정별 비공개 저장소를 사용합니다.</p><p>체험 모드와 실제 Supabase 모드는 분리됩니다. 백업 JSON을 가져오면 텍스트 교안을 옮길 수 있습니다.</p><p>첨부파일은 텍스트 백업에 포함되지 않습니다. 각 파일을 별도로 다운로드하세요.</p><p>교안 검색은 제목, 과목명, 태그, 본문을 대상으로 합니다.</p><p>수업 모드에서는 메뉴를 숨기고 글자 크기를 조절할 수 있습니다. Esc를 누르면 돌아옵니다.</p></div><div class="dialog-foot"><button class="primary" data-close="settings">닫기</button></div></dialog>
+<dialog id="media-dialog"><div class="dialog-head"><h2 id="media-title"></h2><button class="iconbtn" data-close="media-dialog">×</button></div><div id="media-content"></div></dialog>
+<input type="file" id="import-file" accept=".json" hidden>
+</body></html>
