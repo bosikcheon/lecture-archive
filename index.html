@@ -4,9 +4,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>행복천 교안 서재</title>
 <link rel="stylesheet" href="style.css">
-<script src="config.js"></script>
+<script src="config.js?v=2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" defer></script>
-<script src="app.js" defer></script>
+<script src="app.js?v=2" defer></script>
 </head>
 <body>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -16,7 +16,7 @@
     <div id="auth-config" class="notice" hidden></div>
     <form id="login-form"><label>이메일<input type="email" id="email" placeholder="name@example.com" required autocomplete="username"></label><label>비밀번호<input type="password" id="password" required minlength="6" autocomplete="current-password" placeholder="비밀번호"></label><button id="login-btn" class="primary wide" type="submit">로그인</button><div class="auth-actions"><button type="button" class="link" id="signup">회원가입</button><button type="button" class="link" id="reset">비밀번호 재설정</button></div></form>
     <form id="password-form" hidden><label>새 비밀번호<input id="new-password" type="password" minlength="8" required></label><button class="primary wide">비밀번호 변경</button></form>
-    <button id="demo" class="secondary wide" type="button">설정 전 체험하기</button><p class="small muted">체험 모드는 이 브라우저에만 저장됩니다. 실제 로그인 및 공유 저장은 Supabase 연결 후 사용 가능합니다.</p>
+    <button id="demo" class="secondary wide" type="button">체험 모드</button><p class="small muted">체험 모드는 이 브라우저에만 저장됩니다. 실제 로그인 후 교안은 클라우드에 저장됩니다.</p>
   </div></div>
 </section>
 <div id="app" class="shell" hidden>

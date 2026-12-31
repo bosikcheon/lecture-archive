@@ -4,16 +4,16 @@ HTML + CSS + 순수 JavaScript + Supabase. 개인용 강의교안 관리 웹앱.
 ## 1. 실행
 - 이 GitHub 저장소에는 앱 코드만 공개됩니다. 실제 교안과 첨부파일은 공개 저장소에 커밋하지 말고 Supabase에 저장하세요.
 - 로컬에서 Python이 있다면 `python -m http.server 8000` 후 http://localhost:8000 접속. 또는 VS Code Live Server 사용.
-- Supabase 설정 전에는 '설정 전 체험하기'를 클릭합니다. 체험 데이터는 현재 브라우저의 localStorage와 IndexedDB에 저장되며 로그인 기능을 대체하지 않습니다.
+- Supabase 설정 전에는 '체험 모드'를 클릭합니다. 체험 데이터는 현재 브라우저의 localStorage와 IndexedDB에 저장되며 로그인 기능을 대체하지 않습니다.
 
 ## 2. Supabase 연결
-1. https://supabase.com/dashboard 에서 새 프로젝트를 생성합니다.
-2. SQL Editor → New query에서 `supabase/schema.sql` 전체를 붙여넣고 Run합니다.
+1. https://supabase.com/dashboard 에서 새 프로젝트를 생성하거나 기존 프로젝트를 사용합니다. 운영 연결: happycheon-cardnews. 기존 카드뉴스 테이블과 별도의 la_ 접두사 테이블을 사용합니다.
+2. 처음 설치하는 프로젝트에서만 SQL Editor → New query에서 `supabase/schema.sql` 전체를 붙여넣고 Run합니다. 운영 프로젝트에는 이미 설치했습니다.
 3. Project Settings / API Keys 또는 Connect 화면에서 프로젝트 URL과 공개용 publishable key(기존 anon key도 가능)를 확인합니다.
 4. `config.js`의 url, publishableKey를 입력합니다. **service_role 또는 secret key, DB 비밀번호는 절대 GitHub에 등록하지 마세요.**
-5. Authentication → URL Configuration에서 Site URL에 실제 앱 주소를 넣고 Redirect URLs에도 동일 주소(로컬 테스트 시 http://localhost:8000/도)를 추가하세요.
-6. 이메일 가입을 허용하고 첫 회원가입을 진행합니다. 이메일 인증 설정에 따라 메일 확인이 필요합니다. 강사님만 사용할 경우 관리자 화면에서 회원 생성 후 추가 가입을 비활성화하세요.
-7. Storage → lecture-files가 Private인지 확인합니다. RLS가 켜져 있으며 다른 사용자의 교안과 첨부파일을 읽을 수 없어야 합니다. 프로젝트 파일 한도가 50MB보다 낮으면 실제 한도를 우선합니다.
+5. Authentication → URL Configuration에서 Redirect URLs에 실제 앱 주소를 추가합니다. 공유 프로젝트는 기존 Site URL을 유지합니다. 운영 주소는 등록되어 있습니다.
+6. 이메일 가입을 허용하고 첫 회원가입을 진행합니다. 이메일 인증 설정에 따라 메일 확인이 필요합니다. 공유 프로젝트의 가입 정책은 카드뉴스에도 영향을 주므로 변경하지 않습니다. 같은 이메일 계정과 암호를 사용할 수 있습니다. 교안 앱의 로그인 저장소는 분리합니다.
+7. Storage → la-lecture-files가 Private인지 확인합니다. RLS가 켜져 있으며 다른 사용자의 교안과 첨부파일을 읽을 수 없어야 합니다. 프로젝트 파일 한도가 50MB보다 낮으면 실제 한도를 우선합니다.
 
 ## 3. 강의 중 사용
 - 새 교안 등록 → 분류/과목 → 제목·차시·태그·본문·여러 첨부파일 저장
@@ -28,7 +28,7 @@ HTML + CSS + 순수 JavaScript + Supabase. 개인용 강의교안 관리 웹앱.
 저장소 Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main, /(root) → Save.
 main에 코드가 업데이트될 때 자동으로 갱신됩니다. 첫 배포 후 실제 URL은 Settings → Pages에서 확인하세요.
 예상 주소: https://bosikcheon.github.io/lecture-archive/
-Supabase URL Configuration의 Site URL/Redirect URLs도 배포 주소로 설정해야 합니다.
+Supabase Redirect URLs에도 배포 주소가 등록되어 있습니다.
 
 ## 5. Windows PC 지정 폴더에 연결
 PowerShell에서 (Git 설치 필요):
